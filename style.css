@@ -164,3 +164,18 @@ dialog::backdrop{background:#1b143971;backdrop-filter:blur(4px)}
  .meta strong{margin-left:0}.hero .actions{gap:6px}.card .cardtop{padding-right:14px}.card>a{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.theme,.ranges,.ranges a{display:flex;align-items:center}
+.theme{border:1px solid var(--border);border-radius:24px;padding:8px 13px;gap:7px;min-height:40px;font-size:.875rem;font-weight:600;background:var(--hover)}
+.theme:hover,.ranges a:hover{background:var(--soft);color:var(--deep)}
+.dark .theme{background:var(--soft);border-color:#70649c}
+.dark .theme svg{color:#ffda69}
+.dark .brand img{filter:brightness(1.7)}
+.dark .lab{filter:brightness(.83)}
+.ranges{margin:24px 0 0;gap:8px;flex-wrap:wrap;font-size:.92rem;font-weight:580}
+.ranges span{color:var(--muted);margin-right:6px}
+.ranges a{padding:7px 15px;min-height:40px;border-radius:20px;background:var(--paper);border:1px solid var(--border)}
+.ranges [aria-current],.ranges [aria-current]:hover{color:white;background:#6643de;border-color:#6643de}
+@media(min-width:826px) and (max-width:930px){nav{gap:14px}.divider{margin:0 2px}.theme{padding:8px}.tools{gap:0}}
+@media(max-width:500px){.ranges{gap:6px;margin-top:18px}.ranges span{width:100%}.ranges a{padding:6px 12px}.theme{padding:7px 9px;gap:5px}}
+@media(max-width:370px){.brand{font-size:1.26rem}.brand img{width:28px}.bar .icon{width:35px}.bar .divider{display:none}.theme{font-size:.8rem;margin-left:3px;padding-inline:7px}}

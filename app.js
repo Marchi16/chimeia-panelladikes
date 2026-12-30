@@ -23,7 +23,7 @@ const intro=(title,desc)=>`<div class="intro"><h1>${title}</h1><p>${desc}</p></d
 const path=(links)=>`<div class="crumb"><a href="#home">Αρχική</a>${links.map(([href,t])=>`<span>/</span>${href?'<a href="#'+href+'">'+t+'</a>':t}`).join('')}</div>`;
 function header(page){
  document.documentElement.classList.toggle('dark',state.dark);
- $('#tools').innerHTML=control('search','Αναζήτηση','search')+`<a href="#saved" class="icon" title="Σελιδοδείκτες" aria-label="Σελιδοδείκτες">${icon('save',21,page==='saved')}</a><span class="divider"></span>`+control('theme',state.dark?'Φωτεινό θέμα':'Σκούρο θέμα',state.dark?'sun':'moon');
+ $('#tools').innerHTML=control('search','Αναζήτηση','search')+`<a href="#saved" class="icon" title="Σελιδοδείκτες" aria-label="Σελιδοδείκτες">${icon('save',21,page==='saved')}</a><span class="divider"></span>`+`<button type="button" class="theme" data-act="theme" aria-label="${state.dark?'Φωτεινό':'Σκούρο'} θέμα">${icon(state.dark?'sun':'moon',18)}<span>${state.dark?'Φωτεινό':'Σκούρο'}</span></button>`;
  document.querySelectorAll('nav a').forEach(el=>{
   const active=el.hash==='#'+({quiz:'practice',chapter:'theory'}[page]||page);
   if(active) el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
@@ -49,7 +49,7 @@ function home(){
  <div class="panel line"><div><h2>Θέματα Πανελλαδικών</h2><p>Χημεία Προσανατολισμού ΓΕΛ · 2021–2026</p></div>${btn('exams','Δες τα θέματα','doc')}</div>`
 }
 function library(practice){
- return intro(practice?'Ασκήσεις':'Θεωρία',practice?'Επίλεξε κεφάλαιο για 5 ασκήσεις με αναλυτικές λύσεις ή ξεκίνα ένα μικτό τεστ 10 ερωτήσεων.':'Επίλεξε κεφάλαιο για σύντομα μαθήματα και παραδείγματα.')+
+ return intro(practice?'Ασκήσεις':'Θεωρία',practice?'Διάλεξε κεφάλαιο για εξάσκηση σε πεντάδες ή ξεκίνα ένα μικτό τεστ 10 ερωτήσεων.':'Επίλεξε κεφάλαιο για σύντομα μαθήματα και παραδείγματα.')+
  `<div class="heading">${practice?btn('quiz/mix','Μικτό τεστ','play'):'<h2>Κεφάλαια</h2>'}${filters()}</div>`+cards(practice?'practice':'theory')
 }
 function lesson(i){
@@ -82,7 +82,12 @@ function progress(){
 }
 let session;
 function start(key){
- let ids=all.filter(id=>id.startsWith(key+'-'));
+ const [chapter,part]=String(key).split('.');
+ let ids=all.filter(id=>id.startsWith(chapter+'-'));
+ if(part!==undefined){
+  const first=(Number(part)-1)*5;
+  ids=Number.isInteger(first)&&first>=0?ids.slice(first,first+5):[]
+ }
  if(key==='mix'){
   ids=[...all];
   for(let n=ids.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[ids[n],ids[j]]=[ids[j],ids[n]]}
@@ -94,6 +99,16 @@ function start(key){
  session={key,ids,pos:0,mistakes:[],choice:null,checked:false};
  return quiz()
 }
+function ranges(i,key){
+ const n=chapters[i].qs.length;
+ if(n<=5 || !(key===i||key.startsWith(i+'.')))return '';
+ const link=(to,label)=>`<a href="#quiz/${to}" ${key===to?'aria-current="true"':''}>${label}</a>`;
+ const parts=Array.from({length:Math.ceil(n/5)},(_,p)=>{
+  const from=p*5+1, to=Math.min(n,from+4);
+  return link(i+'.'+(p+1),from===to?String(from):from+'–'+to)
+ });
+ return '<div class="ranges" role="group" aria-label="Επιλογή ασκήσεων"><span>Ασκήσεις</span>'+link(i,'Όλες')+parts.join('')+'</div>'
+}
 function quiz(){
  const {key,ids,pos,mistakes,choice,checked}=session;
  const top=path([['practice','Ασκήσεις'],['',key==='mix'?'Μικτό τεστ':key==='missed'?'Επανάληψη λαθών':'Εξάσκηση']]);
@@ -101,14 +116,14 @@ function quiz(){
  <div class="actions">${mistakes.length?'<button class="btn primary" data-act="retry">Δοκίμασε ξανά τα λάθη</button>':btn('practice','Άλλες ασκήσεις','pen')}${btn('progress','Η πρόοδός μου','chart','secondary')}</div></div></div>`;
  const id=ids[pos],i=id.split('-')[0],c=chapters[i],q=question(id),right=q[5],correct=choice===right;
  return `<div class="reading">${top}<div class="line"><h1 class="quiztitle">${c.title}</h1><div class="tools">${save(id)}${control('share','Κοινοποίηση άσκησης','share')}</div></div>
- <section class="panel question"><div class="label">Άσκηση ${pos+1} από ${ids.length}</div><progress aria-label="Τρέχουσα άσκηση" max="${ids.length}" value="${pos+1}"></progress>
+ ${ranges(i,key)}<section class="panel question"><div class="label">Άσκηση ${pos+1} από ${ids.length}</div><progress aria-label="Τρέχουσα άσκηση" max="${ids.length}" value="${pos+1}"></progress>
  <h2>${q[0]}</h2><div class="options">${q.slice(1,5).map((text,j)=>`<button class="option ${checked?(j===right?'good':choice===j?'bad':''):''}" aria-pressed="${choice===j}" data-act="choice:${j}" ${checked?'disabled':''}><b>${'ΑΒΓΔ'[j]}</b>${text}${checked&&right===j?icon('check'):''}</button>`).join('')}</div>
  ${checked?`<div id="feedback" tabindex="-1" class="${correct?'good':'bad'}"><strong>${correct?'Σωστά!':'Η σωστή επιλογή είναι η '+ 'ΑΒΓΔ'[right]+'.'}</strong><div>${q[6]}</div></div>`:''}
  <div class="actions"><button class="btn primary" data-act="${checked?'next':'check'}" ${choice===null?'disabled':''}>${checked?(pos===ids.length-1?'Αποτελέσματα':'Επόμενη άσκηση'):'Έλεγχος απάντησης'}</button>
 </div><details><summary>Θεωρία κεφαλαίου</summary>${c.notes.map(([t,p])=>`<h3>${t}</h3><p>${p}</p>`).join('')}</details></section></div>`
 }
 function about(){
- return `<div class="reading">${intro('Υλικό & πηγές','Πρώτη έκδοση για επανάληψη στη Χημεία Γ΄ Λυκείου.')}
+ return `<div class="reading">${intro('Υλικό & πηγές','Υλικό για επανάληψη στη Χημεία Γ΄ Λυκείου.')}
  <div class="notes"><section><h2>Σημειώσεις και ασκήσεις</h2><p>Τα μαθήματα και οι ασκήσεις είναι πρωτότυπα και καλύπτουν επιλεγμένα σημεία της ύλης. Για συστηματική μελέτη συμβουλεύσου επίσης τα <a href="https://ebooks.edu.gr/" target="_blank" rel="noopener">διαδραστικά σχολικά βιβλία</a> και τον καθηγητή σου.</p></section>
  <section><h2>Πανελλαδικές εξετάσεις</h2><p>Στην ενότητα <a href="#exams">Πανελλαδικές</a> θα βρεις συνδέσμους προς τα επίσημα θέματα του Υπουργείου Παιδείας. Οι επιλεγμένες λύσεις είναι δικές μας και δεν αποτελούν επίσημες οδηγίες βαθμολόγησης.</p></section>
  <section><h2>Πρόοδος και δεδομένα</h2><p>Οι απαντήσεις, οι σελιδοδείκτες και οι προτιμήσεις μένουν τοπικά στον browser σου. Αν διαγράψεις τα δεδομένα του ιστοτόπου, θα χαθούν. Σε κοινόχρηστη συσκευή είναι ορατά σε όσους χρησιμοποιούν το ίδιο προφίλ.</p></section></div></div>`
@@ -148,6 +163,7 @@ async function share(){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
+ if(a?.matches('.ranges a[aria-current]')){e.preventDefault();return}
  if(a?.classList.contains('skip')){e.preventDefault();main.focus();return}
  if(a&&a.hash===location.hash&&a.hash&&a.hash!=='#main'){e.preventDefault();render();return}
  const b=e.target.closest('[data-act]');if(!b)return;
