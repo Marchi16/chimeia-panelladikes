@@ -1,0 +1,184 @@
+const $ = s=>document.querySelector(s);
+const main=$('main'), dialog=$('#searchBox');
+const all=chapters.flatMap((c,i)=>c.qs.map((_,j)=>i+'-'+j));
+const question=id=>{const [i,j]=id.split('-');return chapters[i].qs[j]};
+const read=()=>{try{return JSON.parse(localStorage.getItem('chimeia-v1'))}catch{return null}};
+const state={saved:[],answers:{},view:'grid',dark:false,...read()};
+let memoryOnly=false;
+function persist(){
+ try{localStorage.setItem('chimeia-v1',JSON.stringify(state))}
+ catch{memoryOnly=true;notify('Η πρόοδος θα μείνει μόνο σε αυτή την καρτέλα.')}
+}
+let timeout;
+function notify(msg){
+ clearTimeout(timeout);$('#toast').textContent=msg;timeout=setTimeout(()=>$('#toast').textContent='',2900)
+}
+const btn=(to,label,ic,cls='primary')=>`<a class="btn ${cls}" href="#${to}">${ic?icon(ic):''}${label}</a>`;
+const control=(cmd,label,ic,active)=>`<button type="button" class="icon" title="${label}" aria-label="${label}" data-act="${cmd}" ${active===undefined?'':'aria-pressed="'+active+'"'}>${icon(ic,21,ic==='save'&&active)}</button>`;
+const save=id=>control('save:'+id,'Σελιδοδείκτης για '+(id.startsWith('c')?chapters[id.slice(1)].title:'άσκηση '+(all.indexOf(id)+1)),'save',state.saved.includes(id));
+const total=i=>chapters[i].qs.filter((_,j)=>state.answers[i+'-'+j]===true).length;
+const num=i=>String(+i+1).padStart(2,'0');
+const filters=()=>`<div class="switch">${control('grid','Πλέγμα','grid',state.view==='grid')}${control('list','Λίστα','list',state.view==='list')}</div>`;
+const intro=(title,desc)=>`<div class="intro"><h1>${title}</h1><p>${desc}</p></div>`;
+const path=(links)=>`<div class="crumb"><a href="#home">Αρχική</a>${links.map(([href,t])=>`<span>/</span>${href?'<a href="#'+href+'">'+t+'</a>':t}`).join('')}</div>`;
+function header(page){
+ document.documentElement.classList.toggle('dark',state.dark);
+ $('#tools').innerHTML=control('search','Αναζήτηση','search')+`<a href="#saved" class="icon" title="Σελιδοδείκτες" aria-label="Σελιδοδείκτες">${icon('save',21,page==='saved')}</a><span class="divider"></span>`+control('theme',state.dark?'Φωτεινό θέμα':'Σκούρο θέμα',state.dark?'sun':'moon');
+ document.querySelectorAll('nav a').forEach(el=>{
+  const active=el.hash==='#'+({quiz:'practice',chapter:'theory'}[page]||page);
+  if(active) el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
+ })
+}
+function cards(mode='theory',indices=chapters.map((_,i)=>i)){
+ return `<div class="cards ${state.view}">${indices.map(i=>{
+ const c=chapters[i],done=total(i);
+ return `<article class="card">${save('c'+i)}
+ <a href="#${mode==='practice'?'quiz':'chapter'}/${i}">
+ <div class="cardtop">${drawing(c)}<div><div class="label">Κεφάλαιο ${num(i)}</div><h3>${c.title}</h3></div></div>
+ <div class="meta"><span>${icon('book',17)} ${c.notes.length} μαθήματα</span><b>·</b><span>${icon('pen',16)} ${c.qs.length} ασκήσεις</span>${done?`<strong>${done}/${c.qs.length} σωστές</strong>`:''}</div></a></article>`
+ }).join('')}</div>`
+}
+function home(){
+ return `<section class="hero">
+ <div class="copy"><div class="eyebrow">${icon('hat',19)} Γ΄ Λυκείου</div>
+ <h1>Χημεία για τις<br><span>Πανελλαδικές<svg viewBox="0 0 310 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q143 -2 305 9" fill="none" stroke="#ffc745" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+ <p>Διάβασε θεωρία, λύσε ασκήσεις και δοκίμασε τις γνώσεις σου σε θέματα προηγούμενων ετών.</p>
+ <div class="actions">${btn('quiz/mix','Ξεκίνα εξάσκηση','play')}${btn('progress','Η πρόοδός μου','chart','secondary')}</div></div>
+ <img src="lab.svg" class="lab" alt=""></section>
+ <div class="heading"><h2>Κεφάλαια <small>${chapters.length}</small></h2>${filters()}</div>${cards()}
+ <div class="panel line"><div><h2>Θέματα Πανελλαδικών</h2><p>Χημεία Προσανατολισμού ΓΕΛ · 2021–2026</p></div>${btn('exams','Δες τα θέματα','doc')}</div>`
+}
+function library(practice){
+ return intro(practice?'Ασκήσεις':'Θεωρία',practice?'Επίλεξε κεφάλαιο για 5 ασκήσεις με αναλυτικές λύσεις ή ξεκίνα ένα μικτό τεστ 10 ερωτήσεων.':'Επίλεξε κεφάλαιο για σύντομα μαθήματα και παραδείγματα.')+
+ `<div class="heading">${practice?btn('quiz/mix','Μικτό τεστ','play'):'<h2>Κεφάλαια</h2>'}${filters()}</div>`+cards(practice?'practice':'theory')
+}
+function lesson(i){
+ const c=chapters[i];
+ return `<div class="reading">${path([['theory','Θεωρία'],['','Κεφάλαιο '+num(i)]])}
+ <div class="line"><div class="cardtop">${drawing(c)}<h1>${c.title}</h1></div><div class="tools">${save('c'+i)}${control('share','Κοινοποίηση συνδέσμου','share')}</div></div>
+ <div class="notes">${c.notes.map(([title,body])=>`<section><h2>${title}</h2><p>${body}</p></section>`).join('')}</div>
+ <div class="actions">${btn('quiz/'+i,'Λύσε τις ασκήσεις','pen')}${btn('theory','Όλα τα κεφάλαια','book','secondary')}</div></div>`
+}
+function exams(yearFilter){
+ const list=papers.filter(([year])=>String(year)===yearFilter);
+ return intro('Θέματα Πανελλαδικών','Χημεία Προσανατολισμού ΓΕΛ · Κύρια εξεταστική περίοδος. Άνοιξε το επίσημο PDF του Υπουργείου και έλεγξε τις απαντήσεις σου με τις δικές μας ενδεικτικές λύσεις.')+
+ `${list.length?btn('exams','Όλα τα έτη','doc','secondary'):''}<div class="papers">${(list.length?list:papers).map(([year,url,...answers])=>`<article class="panel">
+ <div class="line"><h2>${year}</h2><a href="${url}" rel="noopener" target="_blank" class="btn secondary" aria-label="Θέματα PDF ${year} σε νέα καρτέλα">${icon('doc',18)} Θέματα PDF</a></div>
+ <details><summary>Λύσεις ${answers.map(a=>a[0]).join(' & ')}</summary>${answers.map(([id,opt,body])=>`<h3>${id} · Σωστή επιλογή ${opt}</h3><p>${body}</p>`).join('')}</details></article>`).join('')}</div>`
+}
+function saved(){
+ const indices=chapters.map((_,i)=>i).filter(i=>state.saved.includes('c'+i)),ids=all.filter(id=>state.saved.includes(id));
+ return intro('Σελιδοδείκτες','Τα κεφάλαια και οι ασκήσεις που φύλαξες σε αυτή τη συσκευή.')+
+ (indices.length?cards('theory',indices):'')+
+ (ids.length?'<div class="heading"><h2>Ασκήσεις</h2></div>'+ids.map(id=>`<div class="panel line"><a href="#quiz/${id}">${question(id)[0]}</a>${save(id)}</div>`).join(''):'')+
+ (!ids.length&&!indices.length?'<div class="panel"><p>Πάτησε το εικονίδιο σελιδοδείκτη σε κάποιο κεφάλαιο ή σε μια άσκηση για να το βρεις εδώ.</p>'+btn('theory','Δες τα κεφάλαια','book')+'</div>':'')
+}
+const errors=()=>all.filter(id=>state.answers[id]===false);
+function progress(){
+ const done=all.filter(id=>state.answers[id]===true).length;
+ return `<div class="reading">${intro('Η πρόοδός μου',memoryOnly?'Η αποθήκευση είναι απενεργοποιημένη.':'Η τελευταία απάντηση για κάθε άσκηση αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.')}
+ <div class="panel"><h2>${done} / ${all.length} σωστές απαντήσεις</h2><p>${errors().length} για επανάληψη · ${all.length-done-errors().length} αναπάντητες</p><div class="actions">${errors().length?btn('quiz/missed','Επανάληψη λαθών','pen'):''}${btn('quiz/mix','Μικτό τεστ','play',errors().length?'secondary':'primary')}</div></div>
+ ${chapters.map((c,i)=>`<a href="#quiz/${i}" class="row">${drawing(c)}<strong>${c.title}</strong><span>${total(i)}/${c.qs.length}</span><progress aria-label="${c.title}" max="${c.qs.length}" value="${total(i)}"></progress></a>`).join('')}</div>`
+}
+let session;
+function start(key){
+ let ids=all.filter(id=>id.startsWith(key+'-'));
+ if(key==='mix'){
+  ids=[...all];
+  for(let n=ids.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[ids[n],ids[j]]=[ids[j],ids[n]]}
+  ids=ids.sort((a,b)=>Number(state.answers[a]===true)-Number(state.answers[b]===true)).slice(0,10)
+ }
+ if(key==='missed') ids=errors();
+ if(all.includes(key)) ids=[key];
+ if(!ids.length)return progress();
+ session={key,ids,pos:0,mistakes:[],choice:null,checked:false};
+ return quiz()
+}
+function quiz(){
+ const {key,ids,pos,mistakes,choice,checked}=session;
+ const top=path([['practice','Ασκήσεις'],['',key==='mix'?'Μικτό τεστ':key==='missed'?'Επανάληψη λαθών':'Εξάσκηση']]);
+ if(pos===ids.length)return `<div class="reading">${top}<div class="panel">${intro('Ολοκλήρωσες την εξάσκηση!', 'Σωστές απαντήσεις '+(ids.length-mistakes.length)+' / '+ids.length)}
+ <div class="actions">${mistakes.length?'<button class="btn primary" data-act="retry">Δοκίμασε ξανά τα λάθη</button>':btn('practice','Άλλες ασκήσεις','pen')}${btn('progress','Η πρόοδός μου','chart','secondary')}</div></div></div>`;
+ const id=ids[pos],i=id.split('-')[0],c=chapters[i],q=question(id),right=q[5],correct=choice===right;
+ return `<div class="reading">${top}<div class="line"><h1 class="quiztitle">${c.title}</h1><div class="tools">${save(id)}${control('share','Κοινοποίηση άσκησης','share')}</div></div>
+ <section class="panel question"><div class="label">Άσκηση ${pos+1} από ${ids.length}</div><progress aria-label="Τρέχουσα άσκηση" max="${ids.length}" value="${pos+1}"></progress>
+ <h2>${q[0]}</h2><div class="options">${q.slice(1,5).map((text,j)=>`<button class="option ${checked?(j===right?'good':choice===j?'bad':''):''}" aria-pressed="${choice===j}" data-act="choice:${j}" ${checked?'disabled':''}><b>${'ΑΒΓΔ'[j]}</b>${text}${checked&&right===j?icon('check'):''}</button>`).join('')}</div>
+ ${checked?`<div id="feedback" tabindex="-1" class="${correct?'good':'bad'}"><strong>${correct?'Σωστά!':'Η σωστή επιλογή είναι η '+ 'ΑΒΓΔ'[right]+'.'}</strong><div>${q[6]}</div></div>`:''}
+ <div class="actions"><button class="btn primary" data-act="${checked?'next':'check'}" ${choice===null?'disabled':''}>${checked?(pos===ids.length-1?'Αποτελέσματα':'Επόμενη άσκηση'):'Έλεγχος απάντησης'}</button>
+</div><details><summary>Θεωρία κεφαλαίου</summary>${c.notes.map(([t,p])=>`<h3>${t}</h3><p>${p}</p>`).join('')}</details></section></div>`
+}
+function about(){
+ return `<div class="reading">${intro('Υλικό & πηγές','Πρώτη έκδοση για επανάληψη στη Χημεία Γ΄ Λυκείου.')}
+ <div class="notes"><section><h2>Σημειώσεις και ασκήσεις</h2><p>Τα μαθήματα και οι ασκήσεις είναι πρωτότυπα και καλύπτουν επιλεγμένα σημεία της ύλης. Για συστηματική μελέτη συμβουλεύσου επίσης τα <a href="https://ebooks.edu.gr/" target="_blank" rel="noopener">διαδραστικά σχολικά βιβλία</a> και τον καθηγητή σου.</p></section>
+ <section><h2>Πανελλαδικές εξετάσεις</h2><p>Στην ενότητα <a href="#exams">Πανελλαδικές</a> θα βρεις συνδέσμους προς τα επίσημα θέματα του Υπουργείου Παιδείας. Οι επιλεγμένες λύσεις είναι δικές μας και δεν αποτελούν επίσημες οδηγίες βαθμολόγησης.</p></section>
+ <section><h2>Πρόοδος και δεδομένα</h2><p>Οι απαντήσεις, οι σελιδοδείκτες και οι προτιμήσεις μένουν τοπικά στον browser σου. Αν διαγράψεις τα δεδομένα του ιστοτόπου, θα χαθούν. Σε κοινόχρηστη συσκευή είναι ορατά σε όσους χρησιμοποιούν το ίδιο προφίλ.</p></section></div></div>`
+}
+function render(move=true){
+ if(dialog.open)dialog.close();
+ let [page,key]=location.hash.slice(1).split('/');
+ if(!['theory','practice','chapter','exams','saved','progress','quiz','about'].includes(page))page='home';
+ if(page==='chapter'&&!chapters.some((_,i)=>String(i)===key))page='theory';
+ header(page);
+ const views={home,theory:()=>library(false),practice:()=>library(true),chapter:()=>lesson(key),exams:()=>exams(key),saved,progress,quiz:()=>start(key),about};
+ main.innerHTML=views[page]();
+ document.title=(page==='home'?'Χημεία για τις Πανελλαδικές':main.querySelector('h1')?.textContent||'Εξάσκηση')+' | Χημεία+';
+ if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function refreshQuiz(){
+ main.innerHTML=quiz();
+ if(session.checked){
+  const node=$('#feedback');node.focus({preventScroll:true});$('.question .actions').scrollIntoView({block:'nearest'});
+ }else{main.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+const normalize=t=>t.toLocaleLowerCase('el').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replaceAll('ς','σ');
+const items=[...chapters.map((c,i)=>['chapter/'+i,c.title,'Θεωρία',c.notes.flat().join(' ')]),...papers.map(([year])=>['exams/'+year,'Πανελλαδικές '+year,'Θέματα PDF','']),...all.map(id=>['quiz/'+id,question(id)[0],'Άσκηση',chapters[id.split('-')[0]].title])];
+function results(){
+ const s=normalize($('#query').value.trim());
+ const found=items.filter(([,a,b,c])=>normalize([a,b,c].join(' ')).includes(s));
+ $('#results').innerHTML=found.map(([url,label,tag])=>`<a href="#${url}"><small>${tag}</small>${label}</a>`).join('')||'<p>Δεν βρέθηκε αποτέλεσμα. Δοκίμασε άλλη λέξη.</p>'
+}
+function search(){
+ $('#searchTop').innerHTML=icon('search')+'<input id="query" type="search" aria-label="Αναζήτηση" placeholder="Κεφάλαιο, άσκηση ή έτος…" autocomplete="off">'+control('close','Κλείσιμο','close');
+ $('#query').addEventListener('input',results);results();dialog.showModal();$('#query').focus()
+}
+async function share(){
+ const id=location.hash.startsWith('#quiz/')?session.ids[session.pos]:null;
+ const url=id?location.href.split('#')[0]+'#quiz/'+id:location.href;
+ try{await navigator.clipboard.writeText(url);notify('Ο σύνδεσμος αντιγράφηκε.')}catch{window.prompt('Αντέγραψε τον σύνδεσμο',url)}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a?.classList.contains('skip')){e.preventDefault();main.focus();return}
+ if(a&&a.hash===location.hash&&a.hash&&a.hash!=='#main'){e.preventDefault();render();return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const [cmd,arg]=b.dataset.act.split(':');
+ if(cmd==='search')search();
+ if(cmd==='close')dialog.close();
+ if(cmd==='share')share();
+ if(cmd==='theme'){
+   state.dark=!state.dark;persist();header(location.hash.slice(1).split('/')[0]||'home');$('[data-act="theme"]').focus()
+ }
+ if(cmd==='save'){
+  const adding=!state.saved.includes(arg);
+  state.saved=adding?[...state.saved,arg]:state.saved.filter(x=>x!==arg);persist();
+  if(location.hash==='#saved')render(false);
+  else {b.setAttribute('aria-pressed',String(adding));b.innerHTML=icon('save',21,adding)}
+  if(!memoryOnly)notify(adding?'Προστέθηκε στους σελιδοδείκτες.':'Αφαιρέθηκε από τους σελιδοδείκτες.')
+ }
+ if(['grid','list'].includes(cmd)){state.view=cmd;persist();render(false);$('[data-act="'+cmd+'"]').focus({preventScroll:true})}
+ if(cmd==='choice'&&!session.checked){
+  session.choice=+arg;
+  document.querySelectorAll('.option').forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
+  $('[data-act="check"]').disabled=false
+ }
+ if(cmd==='check'&&!session.checked&&session.choice!==null){
+  const id=session.ids[session.pos];
+  const ok=question(id)[5]===session.choice;
+  if(!ok)session.mistakes.push(id);
+  state.answers[id]=ok;session.checked=true;persist();refreshQuiz()
+ }
+ if(cmd==='next'&&session.checked){session.pos++;session.choice=null;session.checked=false;refreshQuiz()}
+ if(cmd==='retry'){session={key:'missed',ids:session.mistakes,pos:0,mistakes:[],choice:null,checked:false};refreshQuiz()}
+});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#main')render()});
+render(false);
