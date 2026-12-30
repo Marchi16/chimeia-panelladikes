@@ -1,0 +1,13 @@
+
+name = "chimeia-plus"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-17"
+
+[build]
+command = "node build.mjs"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chimeia-plus-db"
+database_id = "a9b28461-ca82-4228-93d0-1015c8790f87"
+migrations_dir = "drizzle"

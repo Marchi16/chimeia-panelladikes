@@ -1,0 +1,20 @@
+{
+  "name": "chimeia-panelladikes",
+  "version": "1.0.0",
+  "description": "Χημεία+ — Εκπαιδευτική εφαρμογή προετοιμασίας για τις Πανελλαδικές εξετάσεις στη Χημεία.",
+  "main": "account.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "miniflare": "^4.20260730.0",
+    "wrangler": "^4.177.0"
+  }
+}

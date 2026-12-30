@@ -232,3 +232,225 @@ legend{margin-bottom:10px}
 @media(max-width:369px){
  .bar .icon{width:31px}.bar .brand{font-size:1.06rem}.bar .brand img{width:25px;margin-right:2px}.login{margin-left:4px;padding-inline:8px}.bar .theme{margin-left:1px}
 }
+
+
+
+/* =========================================
+   AUTHENTICATION - LOGIN / REGISTER / RESET
+   ========================================= */
+
+/* Απόκρυψη μη ενεργών φορμών */
+.auth-card [hidden] {
+    display: none !important;
+}
+
+/* Κεντρική κάρτα */
+.auth-card {
+    max-width: 460px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5vh auto;
+    padding: 32px;
+    border-radius: 24px;
+}
+
+/* Avatar */
+.auth-card .portrait {
+    width: 76px;
+    margin: 0 auto 16px;
+}
+
+/* Τίτλος εφαρμογής */
+.auth-card h1 {
+    font-size: 1.85rem;
+    margin: 0 0 8px;
+}
+
+/* Περιγραφή εφαρμογής */
+.auth-card .auth-subtitle {
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+/* Καρτέλες σύνδεσης και εγγραφής */
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 26px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.auth-tab {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 8px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.auth-tab[aria-pressed="true"] {
+    background: var(--soft);
+    color: var(--deep);
+}
+
+/* Φόρμες */
+.auth-card .form {
+    gap: 17px;
+    padding: 0;
+    text-align: left;
+}
+
+.auth-card .form h2 {
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+}
+
+.auth-card .form p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Πεδία εισαγωγής */
+.auth-card .form input {
+    min-height: 46px;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-card .form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--soft);
+}
+
+/* Κουμπιά πλήρους πλάτους */
+.auth-card .form > .btn {
+    width: 100%;
+    justify-self: stretch;
+    justify-content: center;
+    min-height: 46px;
+}
+
+/* Διακριτικοί σύνδεσμοι */
+.auth-link {
+    border: 0;
+    background: transparent;
+    color: var(--deep);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 550;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+.auth-forgot {
+    justify-self: end;
+    margin-top: -8px;
+}
+
+/* Μηνύματα */
+.auth-card #authMessage,
+.auth-card #resetMessage {
+    font-size: .88rem;
+    line-height: 1.6;
+    margin: 16px 0 0;
+    color: var(--deep);
+}
+
+.auth-card #authMessage:empty,
+.auth-card #resetMessage:empty {
+    display: none;
+}
+
+/* Υποσέλιδο κάρτας */
+.auth-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 18px;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+/* Εμφάνιση σε κινητά */
+@media (max-width: 515px) {
+    .auth-card {
+        padding: 24px 20px;
+        margin: 16px auto;
+        border-radius: 18px;
+    }
+
+    .auth-card h1 {
+        font-size: 1.6rem;
+    }
+
+    .auth-card .portrait {
+        width: 65px;
+    }
+}
+
+/* Google Authentication */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #ffffff;
+    color: #1f1f1f;
+    border: 1px solid #dadce0;
+    border-radius: 11px;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+.google-btn:hover {
+    background: #f5f8ff;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.google-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.google-btn svg {
+    flex-shrink: 0;
+}

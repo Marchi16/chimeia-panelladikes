@@ -133,16 +133,63 @@ function about(){
  return `<div class="reading">${intro('Υλικό & πηγές','Υλικό για επανάληψη στη Χημεία Γ΄ Λυκείου.')}
  <div class="notes"><section><h2>Σημειώσεις και ασκήσεις</h2><p>Τα μαθήματα και οι ασκήσεις είναι πρωτότυπα και καλύπτουν επιλεγμένα σημεία της ύλης. Για συστηματική μελέτη συμβουλεύσου επίσης τα <a href="https://ebooks.edu.gr/" target="_blank" rel="noopener">διαδραστικά σχολικά βιβλία</a> και τον καθηγητή σου.</p></section>
  <section><h2>Πανελλαδικές εξετάσεις</h2><p>Στην ενότητα <a href="#exams">Πανελλαδικές</a> θα βρεις συνδέσμους προς τα επίσημα θέματα του Υπουργείου Παιδείας. Οι λύσεις είναι ενδεικτικές. Σε κάθε έτος υπάρχουν και σύνδεσμοι προς αναλυτικές απαντήσεις εκπαιδευτικών φορέων. Για βαθμολόγηση συμβουλεύσου τον καθηγητή σου.</p></section>
- <section><h2>Πρόοδος και δεδομένα</h2><p>Η σύνδεση γίνεται μέσω ChatGPT. Η εφαρμογή συνδέει με το αναγνωριστικό σου μόνο το ψευδώνυμο, τις επιλογές avatar, τους σελιδοδείκτες και το αν η τελευταία απάντησή σου σε κάθε άσκηση ήταν σωστή. Χρησιμοποιεί το email της σύνδεσης για τον έλεγχο του διαχειριστή. Το προφίλ σου είναι ιδιωτικό. Μπορείς να διαγράψεις τα δεδομένα σου από το <a href="#profile">προφίλ</a>. Σε κοινόχρηστη συσκευή αποσυνδέσου όταν τελειώσεις.</p><p>Το θέμα εμφάνισης και η προβολή καρτών μένουν στον browser. Η παλαιότερη τοπική πρόοδος μεταφέρεται μόνο αν το επιλέξεις.</p></section></div></div>`
+ <section>
+    <h2>Πρόοδος και δεδομένα</h2>
+
+    <p>
+        Η σύνδεση στη Χημεία+ πραγματοποιείται με email
+        και κωδικό πρόσβασης ή μέσω λογαριασμού Google.
+        Η πιστοποίηση των χρηστών πραγματοποιείται
+        μέσω της υπηρεσίας Supabase Auth.
+    </p>
+
+    <p>
+        Η εφαρμογή συνδέει με το μοναδικό αναγνωριστικό
+        του λογαριασμού σου το ψευδώνυμο, τις επιλογές
+        avatar, τους σελιδοδείκτες και την πρόοδό σου
+        στις ασκήσεις.
+    </p>
+
+    <p>
+        Το προφίλ και η πρόοδός σου είναι ιδιωτικά.
+        Μπορείς να διαγράψεις τα αποθηκευμένα δεδομένα
+        της εφαρμογής από το
+        <a href="#profile">προφίλ</a> σου.
+        Η διαγραφή αυτή δεν καταργεί τον λογαριασμό σύνδεσης.
+        Σε κοινόχρηστη συσκευή αποσυνδέσου όταν τελειώσεις.
+    </p>
+
+    <p>
+        Το θέμα εμφάνισης και η προβολή καρτών
+        αποθηκεύονται τοπικά στον browser.
+        Η παλαιότερη τοπική πρόοδος μεταφέρεται
+        μόνο αν το επιλέξεις.
+    </p>
+</section>div></div>`
 }
 function render(move=true){
  if(!ready)return; if(dialog.open)dialog.close();
  let [page,key]=location.hash.slice(1).split('/');
- if(!['theory','practice','chapter','exams','saved','progress','quiz','about','profile','admin'].includes(page))page='home';
+ if(!['theory','practice','chapter','exams','saved','progress','quiz','about','profile','admin','reset-password'].includes(page))page='home';
  if(page==='chapter'&&!chapters.some((_,i)=>String(i)===key))page='theory';
  header(page);
- const views={home,theory:()=>library(false),practice:()=>library(true),chapter:()=>lesson(key),exams:()=>exams(key),saved,progress,quiz:()=>start(key),about,profile:account,admin:()=>admin(key)};
- const locked=!user.auth&&['quiz','saved','progress','admin','profile'].includes(page);
+ const views = {
+    home,
+    theory: () => library(false),
+    practice: () => library(true),
+    chapter: () => lesson(key),
+    exams: () => exams(key),
+    saved,
+    progress,
+    quiz: () => start(key),
+    about,
+    profile: account,
+    admin: () => admin(key),
+    'reset-password': resetPasswordPage
+};
+ const locked = !user.auth &&
+    ['quiz','saved','progress','admin','profile','reset-password']
+        .includes(page);
  main.innerHTML=locked?(user.offline?intro('Πρόβλημα σύνδεσης','Ανανέωσε τη σελίδα για να συνδεθείς με τον λογαριασμό σου.'):signIn()):views[page]();
  document.title=(page==='home'?'Χημεία για τις Πανελλαδικές':main.querySelector('h1')?.textContent||'Εξάσκηση')+' | Χημεία+';
  if(move){main.focus({preventScroll:true});window.scrollTo(0,0)}
