@@ -1,6 +1,16 @@
 # Προσθήκη ασκήσεων και θεωρίας
 
-Το μόνο αρχείο που χρειάζεται να αλλάξεις είναι το [content.js](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js). Κάθε κεφάλαιο ξεκινά με `title`. Η λίστα `notes` περιέχει τα μαθήματα και η λίστα `qs` τις ασκήσεις.
+## Φόρμες διαχείρισης
+
+1. Άνοιξε τη [Διαχείριση υλικού](https://chimeia-panelladikes.festivedill1024.chatgpt.site/#admin) και συνδέσου με τον λογαριασμό ιδιοκτήτη. Η ίδια επιλογή βρίσκεται στο προφίλ, δίπλα στην πρόοδο.
+2. Πάτησε **Νέα άσκηση** ή **Νέα θεωρία**. Επίλεξε κεφάλαιο. Για άσκηση συμπλήρωσε εκφώνηση, τέσσερις διαφορετικές επιλογές, σωστό γράμμα και αιτιολόγηση. Για μάθημα συμπλήρωσε τίτλο και κείμενο.
+3. Αν χρειάζεται, πρόσθεσε εικόνα PNG, JPEG ή WebP έως 8 MB και σύντομη περιγραφή για μαθητές που χρησιμοποιούν αναγνώστη οθόνης. Η εφαρμογή τη συμπιέζει πριν την αποστολή. Απόφυγε εικόνες με προσωπικά δεδομένα ή υλικό χωρίς άδεια δημοσίευσης.
+4. Πάτησε **Δημοσίευση**. Το νέο υλικό εμφανίζεται στο τέλος του κεφαλαίου με την επόμενη φόρτωση της εφαρμογής. Στο κάτω μέρος της διαχείρισης πάτησε την καταχώριση για επεξεργασία ή οριστική διαγραφή.
+5. Οι προσθήκες αποθηκεύονται στη βάση της εφαρμογής. Δεν απαιτούν αλλαγή κώδικα, commit ή νέα έκδοση. Στο GitHub παραμένει το αρχικό περιεχόμενο. Μην αντικαθιστάς μια παλιά άσκηση με διαφορετική ερώτηση αν θέλεις να παραμείνει συγκρίσιμη η πρόοδος των μαθητών.
+
+## Αλλαγή του αρχικού υλικού με κώδικα
+
+Για τις ενσωματωμένες ερωτήσεις και τα μαθήματα επεξεργάσου το [content.js](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js). Κάθε κεφάλαιο ξεκινά με `title`. Η λίστα `notes` περιέχει τα μαθήματα και η λίστα `qs` τις ασκήσεις.
 
 ## Πού γράφω
 
@@ -9,19 +19,19 @@
 3. Πάτησε Enter στο τέλος της προηγούμενης γραμμής. Επικόλλησε το αντίστοιχο παράδειγμα ακριβώς **πάνω από το σχόλιο** και άλλαξε το περιεχόμενο. Διατήρησε το τελικό κόμμα.
 4. Έλεγξε την αλλαγή και πάτησε **Commit changes** για αποθήκευση στο GitHub.
 
-Οι παρακάτω σύνδεσμοι δείχνουν τις γραμμές της έκδοσης με τις 135 ασκήσεις. Μετά από προσθήκες οι γραμμές μετακινούνται. Βρες το σχόλιο με την αναζήτηση.
+Οι παρακάτω σύνδεσμοι δείχνουν τις γραμμές της έκδοσης με τις 180 ασκήσεις. Μετά από προσθήκες οι γραμμές μετακινούνται. Βρες το σχόλιο με την αναζήτηση.
 
 | Κεφάλαιο | Θεωρία | Άσκηση |
 | --- | --- | --- |
-| Δομή του ατόμου | [Γραμμή 13](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L13) | [Γραμμή 31](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L31) |
-| Διαμοριακές δυνάμεις | [Γραμμή 40](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L40) | [Γραμμή 58](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L58) |
-| Θερμοχημεία | [Γραμμή 67](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L67) | [Γραμμή 85](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L85) |
-| Χημική κινητική | [Γραμμή 94](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L94) | [Γραμμή 112](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L112) |
-| Χημική ισορροπία | [Γραμμή 121](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L121) | [Γραμμή 139](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L139) |
-| Ιοντική ισορροπία | [Γραμμή 148](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L148) | [Γραμμή 166](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L166) |
-| Οξειδοαναγωγή | [Γραμμή 175](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L175) | [Γραμμή 193](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L193) |
-| Οργανική χημεία | [Γραμμή 202](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L202) | [Γραμμή 220](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L220) |
-| Στοιχειομετρία | [Γραμμή 229](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L229) | [Γραμμή 247](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L247) |
+| Δομή του ατόμου | [Γραμμή 13](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L13) | [Γραμμή 36](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L36) |
+| Διαμοριακές δυνάμεις | [Γραμμή 45](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L45) | [Γραμμή 68](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L68) |
+| Θερμοχημεία | [Γραμμή 77](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L77) | [Γραμμή 100](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L100) |
+| Χημική κινητική | [Γραμμή 109](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L109) | [Γραμμή 132](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L132) |
+| Χημική ισορροπία | [Γραμμή 141](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L141) | [Γραμμή 164](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L164) |
+| Ιοντική ισορροπία | [Γραμμή 173](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L173) | [Γραμμή 196](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L196) |
+| Οξειδοαναγωγή | [Γραμμή 205](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L205) | [Γραμμή 228](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L228) |
+| Οργανική χημεία | [Γραμμή 237](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L237) | [Γραμμή 260](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L260) |
+| Στοιχειομετρία | [Γραμμή 269](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L269) | [Γραμμή 292](https://github.com/Marchi16/chimeia-panelladikes/blob/main/content.js#L292) |
 
 ## Παράδειγμα άσκησης
 
@@ -37,7 +47,7 @@
 | --- | --- | --- | --- | --- |
 | Αριθμός | 0 | 1 | 2 | 3 |
 
-Στο παράδειγμα η σωστή απάντηση είναι το «2». Βρίσκεται στη δεύτερη θέση, άρα γράφεις `1`. Η άσκηση θα εμφανιστεί αυτόματα ως 16η, μαζί με επιπλέον επιλογή «16» δίπλα στις πεντάδες. Οι μετρητές, η αναζήτηση και το μικτό τεστ ενημερώνονται από τη λίστα.
+Στο παράδειγμα η σωστή απάντηση είναι το «2». Βρίσκεται στη δεύτερη θέση, άρα γράφεις `1`. Η άσκηση θα εμφανιστεί αυτόματα ως 21η, μαζί με επιπλέον επιλογή «21» δίπλα στις πεντάδες. Οι μετρητές, η αναζήτηση και το μικτό τεστ ενημερώνονται από τη λίστα.
 
 ## Παράδειγμα θεωρίας
 
@@ -53,5 +63,5 @@
 
 - Πρόσθεσε νέες εγγραφές στο τέλος κάθε λίστας. Αν αλλάξεις τη σειρά των ασκήσεων, οι παλιοί σύνδεσμοι και η αποθηκευμένη πρόοδος μπορεί να δείχνουν άλλη ερώτηση.
 - Χρησιμοποίησε απλά διπλά εισαγωγικά `"` γύρω από τα κείμενα. Για παράθεση μέσα στο κείμενο χρησιμοποίησε «ελληνικά εισαγωγικά». Γράψε χημικούς τύπους ως απλό κείμενο, π.χ. H₂SO₄ και OH⁻. Χρησιμοποίησε δικό σου ή αδειοδοτημένο υλικό.
-- Για τοπική δοκιμή άνοιξε το `index.html`. Με εγκατεστημένο Node.js τρέξε `node check.cjs` στον φάκελο του αποθετηρίου. Ο έλεγχος εντοπίζει λάθη σύνταξης, ελλιπή πεδία, διπλές εκφωνήσεις και μη έγκυρες θέσεις απαντήσεων. Έλεγξε χωριστά τις λύσεις.
+- Με εγκατεστημένο Node.js τρέξε `node check.cjs` στον φάκελο του αποθετηρίου. Ο έλεγχος εντοπίζει λάθη σύνταξης, ελλιπή πεδία, διπλές εκφωνήσεις και μη έγκυρες θέσεις απαντήσεων. Έλεγξε χωριστά τις λύσεις.
 - Το δημόσιο [Χημεία+](https://chimeia-panelladikes.festivedill1024.chatgpt.site) φιλοξενείται στο Sites. Το **Commit changes** ενημερώνει το GitHub. Για να περάσουν οι αλλαγές στον ίδιο δημόσιο σύνδεσμο χρειάζεται νέα δημοσίευση στο Sites. Μπορείς να ζητήσεις εδώ «Πάρε το ενημερωμένο content.js από το main του Marchi16/chimeia-panelladikes, έλεγξέ το και δημοσίευσέ το στο υπάρχον Χημεία+».

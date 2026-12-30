@@ -1,0 +1,1 @@
+try{if(JSON.parse(localStorage.getItem('chimeia-v1'))?.dark)document.documentElement.classList.add('dark')}catch{}

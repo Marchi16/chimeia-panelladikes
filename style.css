@@ -179,3 +179,56 @@ dialog::backdrop{background:#1b143971;backdrop-filter:blur(4px)}
 @media(min-width:826px) and (max-width:930px){nav{gap:14px}.divider{margin:0 2px}.theme{padding:8px}.tools{gap:0}}
 @media(max-width:500px){.ranges{gap:6px;margin-top:18px}.ranges span{width:100%}.ranges a{padding:6px 12px}.theme{padding:7px 9px;gap:5px}}
 @media(max-width:370px){.brand{font-size:1.26rem}.brand img{width:28px}.bar .icon{width:35px}.bar .divider{display:none}.theme{font-size:.8rem;margin-left:3px;padding-inline:7px}}
+
+.login,.userpic{margin-left:8px;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.login{background:#6643de;color:white;border-radius:22px;font-size:.885rem;font-weight:625;padding:8px 15px}
+.login:hover{background:#5330c3}
+.userpic{width:42px}
+.portrait{width:100%;height:auto;display:block}
+.theme svg{flex-shrink:0}
+.welcome{text-align:center;max-width:575px;margin:6vh auto;padding:36px 40px}
+.welcome .portrait{width:102px;margin:0 auto 20px}
+.welcome h1{font-size:1.75rem}
+.welcome p,.examIntro{margin:18px 0}
+.welcome a:not(.btn),.mutelink{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.form{display:grid;gap:22px}
+.form .actions{margin-top:0}
+.form label,.form legend{font-weight:620;font-size:.96rem}
+.form input:not([type=radio],[type=checkbox]),.form select,.form textarea{display:block;width:100%;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:12px 14px;color:var(--ink);font:inherit;font-weight:410;margin-top:8px;resize:vertical}
+.form input[type=file]{font-size:.875rem!important}
+.form small{font-weight:430;color:var(--muted);display:block;margin-top:6px;line-height:1.55}
+.form>*,.identity>*,.answerFields>*{min-width:0}
+fieldset{border:0;padding:0;margin:0}
+legend{margin-bottom:10px}
+.tiles,.identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.identity{gap:26px;padding:16px 10px 24px;border-bottom:1px solid var(--border)}
+.identity label{flex:1}
+#preview{width:125px}
+.tile{position:relative;cursor:pointer}
+.tile input{position:absolute;opacity:0}
+.tile span{display:grid;place-items:center;min-height:42px;border-radius:15px;padding:7px 11px;background:var(--bg);border:2px solid var(--border)}
+.tile span:has(svg),.tile span:has(i){padding:4px;border-radius:50%}
+.tile svg{width:58px}.tile i{width:37px;height:37px;border-radius:50%}
+.tile input:checked+span{border-color:var(--accent);background:var(--soft);color:var(--deep)}
+.tile input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.form>.btn{justify-self:start}
+.material{display:block;margin:15px 0;max-height:520px;max-width:100%;border-radius:12px;object-fit:contain}
+.multiline{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading,.option,#results,.card{overflow-wrap:anywhere}
+.sections details p{line-height:1.85;color:var(--ink)}
+.sections details{margin-top:12px;padding-top:12px}
+.sections summary{padding:4px}
+.answerFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#imagePreview:empty{display:none}
+@media(min-width:826px) and (max-width:1100px){
+  .bar .theme span{display:none}.bar .theme{width:39px;height:39px;padding:0;justify-content:center}.bar .tools{gap:0}.bar .divider{display:none}nav{gap:15px}.bar .icon{width:36px}.login{padding-inline:10px}
+}
+@media(min-width:826px) and (max-width:890px){.bar .brand{font-size:1.24rem}.bar .brand img{width:29px}nav{font-size:.88rem;gap:12px}}
+@media(max-width:515px){
+ .bar .theme span,.bar .divider{display:none}.bar .theme{width:35px;height:35px;min-height:35px;justify-content:center;padding:0}.bar .icon{width:34px}.userpic{width:35px}.login{padding:6px 10px;min-height:35px;font-size:.82rem}
+ .welcome{padding:26px 18px;margin:12px auto}.welcome h1{font-size:1.45rem}.identity{flex-direction:column;gap:10px}.identity label{width:100%}.tile svg{width:44px}.tile i{width:29px}.tiles{gap:8px}.tile span{font-size:.88rem}
+ .answerFields{grid-template-columns:1fr}.form{padding:16px}.form input{font-size:1rem!important}.reading .line{flex-wrap:wrap}
+}
+@media(max-width:369px){
+ .bar .icon{width:31px}.bar .brand{font-size:1.06rem}.bar .brand img{width:25px;margin-right:2px}.login{margin-left:4px;padding-inline:8px}.bar .theme{margin-left:1px}
+}
